@@ -32,7 +32,7 @@ Reference to the `Line.Frame.Box.Text`.
 ### Methods
 ***
 
-## Refresh: (self: [Line Instance]()) -> ()
+## Refresh: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)) -> ()
 > [!CAUTION]
 > Shouldn't be used as it is being called every frame by [Editor Instance](). <br /><br />
 
@@ -40,7 +40,7 @@ Refreshes all the data and visuals of line.
 
 <br />
 
-## Highlight: (self: [Line Instance]()) -> ()
+## Highlight: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)) -> ()
 > [!CAUTION]
 > Shouldn't be used as it is being called every frame by [Editor Instance](). <br /><br />
 
@@ -48,14 +48,14 @@ Refreshes `Syntax Highlight` of line.
 
 <br />
 
-## GetIndex: (self: [Line Instance]()) -> [number](https://create.roblox.com/docs/luau/numbers)
+## GetIndex: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)) -> [number](https://create.roblox.com/docs/luau/numbers)
 Will change as lines get added or removed. <br /><br />
 
 Returns index of line in [Editor.Lines]() table.
 
 <br />
 
-## GetCursor: (self: [Line Instance]()) -> [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2)
+## GetCursor: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)) -> [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2)
 `Scale` will always be zero. <br /><br />
 
 Returns `UDim2` position of line's textbox [CursorPosition](https://create.roblox.com/docs/reference/engine/classes/TextBox#CursorPosition).
