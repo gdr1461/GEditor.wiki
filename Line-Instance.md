@@ -34,7 +34,7 @@ Reference to the `Line.Frame.Box.Text`.
 
 ## Refresh: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)) -> ()
 > [!CAUTION]
-> Shouldn't be used as it is being called every frame by [Editor Instance](). <br /><br />
+> Shouldn't be used as it is being called every frame by [Editor Instance](https://github.com/gdr1461/GEditor/wiki/Editor-Instance). <br /><br />
 
 Refreshes all the data and visuals of line.
 
@@ -42,7 +42,7 @@ Refreshes all the data and visuals of line.
 
 ## Highlight: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)) -> ()
 > [!CAUTION]
-> Shouldn't be used as it is being called every frame by [Editor Instance](). <br /><br />
+> Shouldn't be used as it is being called every frame by [Editor Instance](https://github.com/gdr1461/GEditor/wiki/Editor-Instance). <br /><br />
 
 Refreshes `Syntax Highlight` of line.
 
