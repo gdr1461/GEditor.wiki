@@ -1,0 +1,61 @@
+This page will help you understand `Line` instances.
+***
+
+# Explanation
+- Every line is its own [Component](), with different variables and functions.
+- Edit text of line thru `GEditor.Lines[LINE_NUMBER].Frame.Box.Text`.
+
+<br /><br />
+# Line Instance <sub>[Component]()<sub>
+To get line instance, you should use [Editor.Lines]().
+
+### Variables
+***
+
+## Frame: [GuiObject](https://create.roblox.com/docs/reference/engine/classes/GuiObject)
+Line's visualisation in [Editor Frame]().
+
+Contains:
+1. Box: [TextBox](https://create.roblox.com/docs/reference/engine/classes/TextBox) <br />
+Contains text of line. <br />
+Change Property `Text` to change line's text. <br />
+
+2. Count: [TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel) <br />
+Line's current index visualisation.
+
+## Text: [string](https://create.roblox.com/docs/luau/strings)
+> [!IMPORTANT]
+> This variable is read only, which means it won't change line's text.
+
+Reference to the `Line.Frame.Box.Text`.
+
+### Methods
+***
+
+## Refresh: (self: [Line Instance]()) -> ()
+> [!CAUTION]
+> Shouldn't be used as it is being called every frame by [Editor Instance](). <br /><br />
+
+Refreshes all the data and visuals of line.
+
+<br />
+
+## Highlight: (self: [Line Instance]()) -> ()
+> [!CAUTION]
+> Shouldn't be used as it is being called every frame by [Editor Instance](). <br /><br />
+
+Refreshes `Syntax Highlight` of line.
+
+<br />
+
+## GetIndex: (self: [Line Instance]()) -> [number](https://create.roblox.com/docs/luau/numbers)
+Will change as lines get added or removed. <br /><br />
+
+Returns index of line in [Editor.Lines]() table.
+
+<br />
+
+## GetCursor: (self: [Line Instance]()) -> [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2)
+`Scale` will always be zero. <br /><br />
+
+Returns `UDim2` position of line's textbox [CursorPosition](https://create.roblox.com/docs/reference/engine/classes/TextBox#CursorPosition).
