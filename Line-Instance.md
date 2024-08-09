@@ -7,13 +7,13 @@ This page will help you understand `Line` instances.
 
 <br /><br />
 # Line Instance <sub>[Component]()<sub>
-To get line instance, you should use [Editor.Lines]().
+To get line instance, you should use [Editor.Lines](https://github.com/gdr1461/GEditor/wiki/Editor-Instance#lines-table).
 
 ### Variables
 ***
 
 ## Frame: [GuiObject](https://create.roblox.com/docs/reference/engine/classes/GuiObject)
-Line's visualisation in [Editor Frame]().
+Line's visualisation in [Editor Frame](https://github.com/gdr1461/GEditor/wiki/Editor-Instance#frame-guiobject).
 
 Contains:
 1. Box: [TextBox](https://create.roblox.com/docs/reference/engine/classes/TextBox) <br />
@@ -51,7 +51,7 @@ Refreshes `Syntax Highlight` of line.
 ## GetIndex: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)) -> [number](https://create.roblox.com/docs/luau/numbers)
 Will change as lines get added or removed. <br /><br />
 
-Returns index of line in [Editor.Lines]() table.
+Returns index of line in [Editor.Lines](https://github.com/gdr1461/GEditor/wiki/Editor-Instance#lines-table) table.
 
 <br />
 
