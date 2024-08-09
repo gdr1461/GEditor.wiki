@@ -53,9 +53,18 @@ Will change as lines get added or removed. <br /><br />
 
 Returns index of line in [Editor.Lines](https://github.com/gdr1461/GEditor/wiki/Editor-Instance#lines-table) table.
 
+```luau
+local Line = Editor.Lines[1]
+print(Line:GetIndex()) --> 1
+```
+
 <br />
 
 ## GetCursor: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)) -> [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2)
 `Scale` will always be zero. <br /><br />
 
 Returns `UDim2` position of line's textbox [CursorPosition](https://create.roblox.com/docs/reference/engine/classes/TextBox#CursorPosition).
+
+```luau
+print(Line:GetCursor())
+```
