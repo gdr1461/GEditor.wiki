@@ -82,7 +82,8 @@ print(Line:GetCursor(true)) -- number
 If `GetBefore` is set to `true`, will return text of the line before the `CursorPosition`, <br />
 If it is set to `false`, will return text of the line after the `CursorPosition`. <br /><br />
 
-## Examples
+### Examples
+***
 `|` - Position of the cursor.
 
 `GetBefore` set to `true` example:
