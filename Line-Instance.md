@@ -66,7 +66,7 @@ print(Line:GetIndex()) --> 1
 
 <br />
 
-## GetCursor: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance), Default: [boolean](https://create.roblox.com/docs/luau/booleans)) -> [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2) | [number](https://create.roblox.com/docs/luau/numbers)
+## GetCursor: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance), Default: [bool](https://create.roblox.com/docs/luau/booleans)) -> [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2) | [number](https://create.roblox.com/docs/luau/numbers)
 `Scale` will always be zero. <br /><br />
 
 Returns `UDim2` position of line's textbox [CursorPosition](https://create.roblox.com/docs/reference/engine/classes/TextBox#CursorPosition). <br />
@@ -75,4 +75,24 @@ If `Default` is set to `true`, will return default [CursorPosition](https://crea
 ```luau
 print(Line:GetCursor()) -- UDim2
 print(Line:GetCursor(true)) -- number
+```
+
+## GetTextFromCursor: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance), GetBefore: [bool?](https://create.roblox.com/docs/luau/booleans)) -> [string](https://create.roblox.com/docs/luau/strings)
+
+If `GetBefore` is set to `true`, will return text of the line before the `CursorPosition`, <br />
+If it is set to `false`, will return text of the line after the `CursorPosition`. <br /><br />
+
+## Examples
+`|` - Position of the cursor.
+
+`GetBefore` set to `true` example:
+```luau
+local Line = Editor.Lines[2] -- Text: Hello, w|orld!
+print(Line:GetTextFromCursor(true)) -- Hello, w
+```
+
+`GetBefore` set to `false` example:
+```luau
+local Line = Editor.Lines[2] -- Text: Hello, w|orld!
+print(Line:GetTextFromCursor()) -- orld!
 ```
