@@ -29,6 +29,12 @@ Line's current index visualisation.
 
 Reference to the `Line.Frame.Box.Text`.
 
+## PreviousCursor: [number](https://create.roblox.com/docs/luau/numbers)
+> [!IMPORTANT]
+> This variable is read only, which means it won't change line's CursorPosition.
+
+Latest [CursorPosition](https://create.roblox.com/docs/reference/engine/classes/TextBox#CursorPosition) of line that is not equals to `-1`.
+
 ### Methods
 ***
 
@@ -60,11 +66,13 @@ print(Line:GetIndex()) --> 1
 
 <br />
 
-## GetCursor: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)) -> [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2)
+## GetCursor: (self: [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance), Default: [boolean](https://create.roblox.com/docs/luau/booleans)) -> [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2) | [number](https://create.roblox.com/docs/luau/numbers)
 `Scale` will always be zero. <br /><br />
 
-Returns `UDim2` position of line's textbox [CursorPosition](https://create.roblox.com/docs/reference/engine/classes/TextBox#CursorPosition).
+Returns `UDim2` position of line's textbox [CursorPosition](https://create.roblox.com/docs/reference/engine/classes/TextBox#CursorPosition). <br />
+If `Default` is set to `true`, will return default [CursorPosition](https://create.roblox.com/docs/reference/engine/classes/TextBox#CursorPosition).
 
 ```luau
-print(Line:GetCursor())
+print(Line:GetCursor()) -- UDim2
+print(Line:GetCursor(true)) -- number
 ```
