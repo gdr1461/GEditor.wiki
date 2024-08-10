@@ -46,10 +46,12 @@ print(`Total lines created thru session: {Editor.ConstLineCount}`)
 
 Identifies if player is captured into script editor or not.
 
+<br /><br />
+## Indentation: [bool](https://create.roblox.com/docs/luau/booleans)
+If set to `true`, indentation will be automaticly added to every line.
+
 ```luau
-if Editor.Captured then
-    player.Character.HumanoidRootPart.Anchored = true
-end
+Editor.Indentation = false
 ```
 <br /><br />
 ## Lines: [table](https://create.roblox.com/docs/luau/tables)
@@ -194,7 +196,7 @@ print(Editor:GetLineCount())
 
 <br />
 
-## GetCursorPosition: (self: [Editor Instance](https://github.com/gdr1461/GEditor/wiki/Editor-Instance)) -> [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2)
+## GetCursorPosition: (self: [Editor Instance](https://github.com/gdr1461/GEditor/wiki/Editor-Instance), Default: [bool?](https://create.roblox.com/docs/luau/booleans)) -> [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2)
 Returns cursor position in `UDim2` if player is focused on any line of script editor.
 
 ```luau
@@ -221,24 +223,39 @@ Editor:ChangeLine(-1)
 
 <br />
 
-## CreateLine: (self: [Editor Instance](https://github.com/gdr1461/GEditor/wiki/Editor-Instance), FromLine: [number](https://create.roblox.com/docs/luau/numbers)?) -> [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)
+## CreateLine: (self: [Editor Instance](https://github.com/gdr1461/GEditor/wiki/Editor-Instance), FromLine: [number?](https://create.roblox.com/docs/luau/numbers), FromCursor: [bool?](https://create.roblox.com/docs/luau/booleans)) -> [Line Instance](https://github.com/gdr1461/GEditor/wiki/Line-Instance)
 Creates new line instance. <br />
 If `FromLine` is specified, will create new line from that index. <br />
-If `FromLine` is NOT specified, will create new line as the last one.
+If `FromLine` is NOT specified, will create new line as the last one. <br />
+
+If `FromCursor` is specified, text after [CursorPosition](https://create.roblox.com/docs/reference/engine/classes/TextBox#CursorPosition) of the previous line will be transfered to the created line.
 
 ```luau
 local Line = Editor:CreateLine(3)
 print(Line:GetIndex())
 ```
 
+Using `FromCursor`:
+```luau
+local Line = Editor:CreateLine(3, true)
+print(Line.Text)
+```
+
 <br />
 
-## RemoveLine: (self: [Editor Instance](https://github.com/gdr1461/GEditor/wiki/Editor-Instance), Line: [number](https://create.roblox.com/docs/luau/numbers)?) -> ()
+## RemoveLine: (self: [Editor Instance](https://github.com/gdr1461/GEditor/wiki/Editor-Instance, TransferText: [bool?](https://create.roblox.com/docs/luau/booleans)), Line: [number](https://create.roblox.com/docs/luau/numbers)?) -> ()
 Removes existing line instance. <br />
-If `Line` is not specified, will remove last line.
+If `Line` is not specified, will remove last line.  <br />
+If `TransferText` is specified, text from deleted line will be transfered to its neighbour.
 
 ```luau
 Editor:RemoveLine(5)
+```
+
+Using `TransferText`:
+```luau
+Editor:RemoveLine(5, true)
+print(Editor.Lines[4].Text)
 ```
 
 <br />
